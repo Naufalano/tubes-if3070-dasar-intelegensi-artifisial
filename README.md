@@ -1,4 +1,4 @@
-# IF3070-Dasar-iIntelegensi-Artifisial-Tubes-1-G48
+# IF3070-Dasar-Intelegensi-Artifisial-Tubes-1-G35
 Pengepakan Barang (Bin Packing Problem) merupakan sebuah masalah optimasi yang bertujuan untuk menempatkan sekumpulan barang dengan ukuran yang berbeda-beda ke dalam sejumlah kontainer. Setiap kontainer yang digunakan dalam masalah ini memiliki kapasitas yang sama dan seragam.
 
 Sebuah solusi pengepakan barang harus memenuhi syarat-syarat sebagai berikut:
