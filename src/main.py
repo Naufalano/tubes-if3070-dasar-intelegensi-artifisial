@@ -8,6 +8,9 @@ import matplotlib.pyplot as plt
 from algorithm.simulated_annealing.simulated_annealing import *
 from algorithm.genetic_algorithm.genetics_algorithm import *
 from algorithm.hill_climbing.steepest_ascent import *
+from algorithm.hill_climbing.sideways_move import *
+from algorithm.hill_climbing.random_restart import *
+from algorithm.hill_climbing.stochastic import *
 from bpp.initial_state import *
 
 def plot_state(state, capacity, title, filename):
@@ -183,9 +186,9 @@ if __name__ == "__main__":
     parser.add_argument(
         "-a", "--algorithm",
         type=str,
-        choices=['sa', 'ga', 'sahc', 'all'],
+        choices=['sa', 'ga', 'hc', 'sw', 'rr', 'st', 'all'],
         default='all',
-        help="Pilih algoritma: 'sa', 'ga', 'sahc', 'all'"
+        help="Pilih algoritma: 'sa', 'ga', 'hc', 'sw', 'rr', 'st', 'all'"
     )
 
     args = parser.parse_args()
@@ -201,14 +204,20 @@ if __name__ == "__main__":
         algos_to_run = ['sa']
     elif args.algorithm == 'ga':
         algos_to_run = ['ga']
-    elif args.algorithm == 'sahc':
-        algos_to_run = ['sahc']
+    elif args.algorithm == 'hc':
+        algos_to_run = ['hc']
+    elif args.algorithm == 'sw':
+        algos_to_run = ['sw']
+    elif args.algorithm == 'rr':
+        algos_to_run = ['rr']
+    elif args.algorithm == 'st':
+        algos_to_run = ['st']
     elif args.algorithm == 'all':
-        algos_to_run = ['sahc', 'sa', 'ga']
+        algos_to_run = ['hc', 'sw', 'rr', 'sa', 'st', 'ga']
 
-    if 'sahc' in algos_to_run:
+    if 'hc' in algos_to_run:
         print("\n" + "=" * 50)
-        print("🏔️ MEMULAI: STEEPEST ASCENT HILL CLIMBING (HC)")
+        print("MEMULAI: STEEPEST ASCENT HILL CLIMBING (HC)")
         print("=" * 50)
         
         print("Membuat state awal (acak murni)...")
@@ -245,9 +254,126 @@ if __name__ == "__main__":
         }
         all_run_results['hill_climbing'] = hc_results
 
+    if 'sw' in algos_to_run:
+        print("\n" + "=" * 50)
+        print("MEMULAI: HILL CLIMBING WITH SIDEWAYS MOVE (HC)")
+        print("=" * 50)
+        
+        print("Membuat state awal (acak murni)...")
+        # Kita gunakan inisialisasi acak murni khusus untuk HC
+        initial_state_hc = generate_initial_state_random(daftar_barang, kapasitas)
+        
+        plot_state(initial_state_hc, kapasitas, 
+                   "Visualisasi State Awal (HC)", "plot_state_awal_sw.png")
+       
+        max_sideways_limit = 50
+        start_time = time.time()
+        final_solution, final_score, history_obj, history_prob, stuck_count = hc_with_sideways_move(initial_state_hc, kapasitas, max_sideways_limit)
+        duration = time.time() - start_time
+        
+        print("\n" + "--- HASIL HILL CLIMBING WITH SIDEWAYS MOVE ---")
+        print(f"Nilai Objective Function Akhir: {final_score:.6f}")
+        print(f"Durasi Proses Pencarian: {duration:.4f} detik")
+        print(f"Banyak Iterasi hingga Berhenti: {len(history_obj)}")
+        
+        print_solution(final_solution, kapasitas)
+        
+        plot_state(final_solution, kapasitas, 
+                   "Visualisasi State Akhir (Hasil SW)", "plot_state_akhir_sw.png")
+        plot_experiment_history(history_obj, 
+                                "Riwayat Skor Hill-Climbing with Sideways Move", "plot_eksperimen_sw.png")
+        print("=" * 50)
+        sw_results = {
+            "algoritma": "Hill-Climbing With Sideways Move",
+            "nilai_obj_akhir": final_score,
+            "durasi_detik": duration,
+            "banyak_iterasi_berhenti": len(history_obj),
+            # Gunakan fungsi konversi baru kita di sini
+            "state_awal": save_to_json(initial_state_hc), 
+            "state_akhir": save_to_json(final_solution)
+        }
+        all_run_results['hill_climbing_Sideways_Move'] = sw_results
+
+    if 'rr' in algos_to_run:
+        print("\n" + "=" * 50)
+        print("MEMULAI: RANDOM RESTART HILL CLIMBING")
+        print("=" * 50)
+        
+        print("Membuat state awal (acak murni)...")
+        # Kita gunakan inisialisasi acak murni khusus untuk HC
+        initial_state_hc = generate_initial_state_random(daftar_barang, kapasitas)
+        
+        plot_state(initial_state_hc, kapasitas, 
+                   "Visualisasi State Awal (HC)", "plot_state_awal_rr.png")
+        hasil_rr = {}
+        max_restarts = 10
+        hasil_rr = hc_random_restart(daftar_barang, kapasitas, max_restarts)
+
+        final_solution = hasil_rr["state_akhir"]
+        initial_solution_terbaik = hasil_rr["state_awal_terbaik"]
+        final_score = hasil_rr["nilai_obj_akhir"]
+        history_obj = hasil_rr["cost_history_terbaik"]
+        
+        print("\n" + "--- HASIL RANDOM RESTART HC ---")
+        print(f"Nilai Objective Function Akhir: {final_score:.6f}")
+        print(f"Durasi Proses Pencarian: {hasil_rr['durasi_detik']:.4f} detik")
+        print(f"Banyak Iterasi per Restart: {hasil_rr['banyak_iterasi_per_restart']}")
+        
+        print_solution(final_solution, kapasitas)
+        
+        # Visualisasi state awal dan akhir dari RUN TERBAIK
+        plot_state(initial_solution_terbaik, kapasitas, 
+                   "Visualisasi State Awal (dari Run Terbaik)", "plot_state_awal_rr.png")
+        plot_state(final_solution, kapasitas, 
+                   "Visualisasi State Akhir (Hasil HC Restart)", "plot_state_akhir_rr.png")
+        plot_experiment_history(history_obj, 
+                                "Riwayat Skor (dari Run Terbaik)", "plot_eksperimen_rr.png")
+        
+        # Kumpulkan hasil
+        all_run_results['Random_Restart'] = hasil_rr
+    
+    if 'st' in algos_to_run:
+        print("\n" + "=" * 50)
+        print("MEMULAI: STOCHASTIC HILL CLIMBING (HC)")
+        print("=" * 50)
+        
+        print("Membuat state awal (acak murni)...")
+        # Kita gunakan inisialisasi acak murni khusus untuk HC
+        initial_state_hc = generate_initial_state_random(daftar_barang, kapasitas)
+        
+        plot_state(initial_state_hc, kapasitas, 
+                   "Visualisasi State Awal (HC)", "plot_state_awal_st.png")
+        
+        start_time = time.time()
+        final_solution, final_score, history_obj, history_prob, stuck_count = hc_stochastic(initial_state_hc, kapasitas)
+        duration = time.time() - start_time
+        
+        print("\n" + "--- HASIL STOCHASTIC HC ---")
+        print(f"Nilai Objective Function Akhir: {final_score:.6f}")
+        print(f"Durasi Proses Pencarian: {duration:.4f} detik")
+        print(f"Banyak Iterasi hingga Berhenti: {len(history_obj)}")
+        
+        print_solution(final_solution, kapasitas)
+        
+        plot_state(final_solution, kapasitas, 
+                   "Visualisasi State Akhir (Hasil HC)", "plot_state_akhir_st.png")
+        plot_experiment_history(history_obj, 
+                                "Riwayat Skor Steepest Ascent HC", "plot_eksperimen_st.png")
+        print("=" * 50)
+        st_results = {
+            "algoritma": "Stochastic Hill-Climbing",
+            "nilai_obj_akhir": final_score,
+            "durasi_detik": duration,
+            "banyak_iterasi_berhenti": len(history_obj),
+            # Gunakan fungsi konversi baru kita di sini
+            "state_awal": save_to_json(initial_state_hc), 
+            "state_akhir": save_to_json(final_solution)
+        }
+        all_run_results['hill_climbing'] = st_results
+    
     if 'sa' in algos_to_run:
         print("\n" + "=" * 50)
-        print("🚀 MEMULAI: SIMULATED ANNEALING (SA)")
+        print("MEMULAI: SIMULATED ANNEALING (SA)")
         print("=" * 50)
         
         # SA butuh state awal
@@ -288,7 +414,7 @@ if __name__ == "__main__":
 
     if 'ga' in algos_to_run:
         print("\n" + "=" * 50)
-        print("🧬 MEMULAI: GENETIC ALGORITHM (GA)")
+        print("MEMULAI: GENETIC ALGORITHM (GA)")
         print("=" * 50)
         
         start_time = time.time()
@@ -322,7 +448,7 @@ if __name__ == "__main__":
         }
         all_run_results['genetic_algorithm'] = ga_results
 
-    output_filename = "results500.json"
+    output_filename = "results.json"
     print(f"\nMenyimpan hasil eksekusi lengkap ke '{output_filename}'...")
     try:
         with open(output_filename, 'w') as f:
