@@ -1,0 +1,25 @@
+{
+    "kapasitas_kontainer": 100,
+    "barang": [
+        {"id": "BRG001", "ukuran": 15},
+        {"id": "BRG002", "ukuran": 20},
+        {"id": "BRG003", "ukuran": 25},
+        {"id": "BRG004", "ukuran": 30},
+        {"id": "BRG005", "ukuran": 10},
+        {"id": "BRG006", "ukuran": 18},
+        {"id": "BRG007", "ukuran": 22},
+        {"id": "BRG008", "ukuran": 27},
+        {"id": "BRG009", "ukuran": 33},
+        {"id": "BRG010", "ukuran": 12},
+        {"id": "BRG011", "ukuran": 19},
+        {"id": "BRG012", "ukuran": 21},
+        {"id": "BRG013", "ukuran": 28},
+        {"id": "BRG014", "ukuran": 31},
+        {"id": "BRG015", "ukuran": 16},
+        {"id": "BRG016", "ukuran": 24},
+        {"id": "BRG017", "ukuran": 26},
+        {"id": "BRG018", "ukuran": 35},
+        {"id": "BRG019", "ukuran": 14},
+        {"id": "BRG020", "ukuran": 29}
+    ]
+}

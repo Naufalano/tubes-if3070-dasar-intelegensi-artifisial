@@ -1,0 +1,14 @@
+{
+    "kapasitas_kontainer": 500,
+    "barang": [
+        {"id": "BRG001", "ukuran": 210},
+        {"id": "BRG002", "ukuran": 180},
+        {"id": "BRG003", "ukuran": 300},
+        {"id": "BRG004", "ukuran": 150},
+        {"id": "BRG005", "ukuran": 100},
+        {"id": "BRG006", "ukuran": 250},
+        {"id": "BRG007", "ukuran": 190},
+        {"id": "BRG008", "ukuran": 80},
+        {"id": "BRG009", "ukuran": 120}
+    ]
+}

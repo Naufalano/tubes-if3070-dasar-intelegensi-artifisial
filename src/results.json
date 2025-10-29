@@ -1,0 +1,132 @@
+{
+    "hill_climbing": {
+        "algoritma": "Steepest Ascent Hill-Climbing",
+        "nilai_obj_akhir": 3.971816,
+        "durasi_detik": 0.020760059356689453,
+        "banyak_iterasi_berhenti": 6,
+        "state_awal": [
+            [
+                "BRG001",
+                "BRG002",
+                "BRG003",
+                "BRG004",
+                "BRG005",
+                "BRG006",
+                "BRG007",
+                "BRG008",
+                "BRG009"
+            ]
+        ],
+        "state_akhir": [
+            [
+                "BRG002",
+                "BRG005",
+                "BRG008",
+                "BRG009"
+            ],
+            [
+                "BRG003",
+                "BRG007"
+            ],
+            [
+                "BRG006",
+                "BRG001"
+            ],
+            [
+                "BRG004"
+            ]
+        ]
+    },
+    "simulated_annealing": {
+        "algoritma": "Simulated Annealing",
+        "nilai_obj_akhir": 3.972552,
+        "durasi_detik": 0.06371212005615234,
+        "frekuensi_stuck_escape": 508,
+        "state_awal": [
+            [
+                "BRG001",
+                "BRG002",
+                "BRG003",
+                "BRG004"
+            ],
+            [
+                "BRG005"
+            ],
+            [
+                "BRG006"
+            ],
+            [
+                "BRG007",
+                "BRG008",
+                "BRG009"
+            ]
+        ],
+        "state_akhir": [
+            [
+                "BRG007",
+                "BRG001",
+                "BRG008"
+            ],
+            [
+                "BRG004",
+                "BRG003"
+            ],
+            [
+                "BRG006",
+                "BRG009",
+                "BRG005"
+            ],
+            [
+                "BRG002"
+            ]
+        ]
+    },
+    "genetic_algorithm": {
+        "algoritma": "Genetic Algorithm",
+        "nilai_obj_akhir": 3.9742480000000002,
+        "durasi_detik": 0.10030937194824219,
+        "banyak_generasi": 50,
+        "state_awal_terbaik_gen_0": [
+            [
+                "BRG006",
+                "BRG008"
+            ],
+            [
+                "BRG007"
+            ],
+            [
+                "BRG001",
+                "BRG004",
+                "BRG009"
+            ],
+            [
+                "BRG002"
+            ],
+            [
+                "BRG005"
+            ],
+            [
+                "BRG003"
+            ]
+        ],
+        "state_akhir": [
+            [
+                "BRG005",
+                "BRG007"
+            ],
+            [
+                "BRG001",
+                "BRG004",
+                "BRG009"
+            ],
+            [
+                "BRG002",
+                "BRG006"
+            ],
+            [
+                "BRG003",
+                "BRG008"
+            ]
+        ]
+    }
+}
