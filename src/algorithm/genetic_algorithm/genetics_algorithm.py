@@ -2,11 +2,9 @@ import json
 import random
 import time
 
-from bpp.objective_function import objective_function
-
-first_gen = 10
-generation = 50
-mutation_rate = 0.3
+first_gen = 100
+generation = 100
+mutation_rate = 0.6
 
 def contain(itemlist, items):
     cont_count = len(items)
