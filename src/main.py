@@ -395,7 +395,7 @@ if __name__ == "__main__":
         print("=" * 50)
         
         start_time = time.time()
-        initial_solution_ga, final_solution, final_score, history_obj, history_prob, stuck_count = genetic_algorithm(daftar_barang, kapasitas)
+        initial_solution_ga, final_solution, final_score, history_obj= genetic(daftar_barang, kapasitas)
         duration = time.time() - start_time
         
         print("Memvisualisasikan state awal terbaik (Generasi 0)...")

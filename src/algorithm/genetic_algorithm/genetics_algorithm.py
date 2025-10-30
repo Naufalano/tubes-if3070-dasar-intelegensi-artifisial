@@ -1,41 +1,52 @@
+import json
 import random
+import time
 
-from bpp.objective_function import *
+from bpp.objective_function import objective_function
 
-# --- Parameter Konfigurasi GA ---
-POPULATION_SIZE = 10
-GENERATIONS = 50 
-MUTATION_RATE = 0.2
-ELITISM_COUNT = 2
+first_gen = 10
+generation = 50
+mutation_rate = 0.3
 
-# --- 1. Fungsi Inti GA (Implementasi "Direct") ---
+def contain(itemlist, items):
+    cont_count = len(items)
+    containers = [[] for i in range(cont_count)]
 
-def decode_direct(chromosome, items):
-    """
-    Mengubah kromosom/gen menjadi state yang bisa dibaca.
-    Kromosom: [0, 2, 0, 1] (Barang 0 di Kontainer 0, Barang 1 di Kontainer 2, dst.)
-    State: [[item2, item0], [item3], [item1]]
-    """
-    num_containers = len(items)
-    containers = [[] for _ in range(num_containers)]
+    for barang, kontainer in enumerate(itemlist):
+        if kontainer >= cont_count:
+            kontainer = kontainer % cont_count
+        item = items[barang]
+        containers[kontainer].append(item)
+
+    result = [i for i in containers if i]
+    return result
+
+def fitness(itemlist, items, cap):
+    containers = contain(itemlist, items)
+
+    penalty_over_capacity = 0
+    density_reward = 0
+    used_containers = 0
     
-    for item_index, container_index in enumerate(chromosome):
-        if 0 <= container_index < num_containers:
-            item_dict = items[item_index]
-            containers[container_index].append(item_dict)
-            
-    state = [c for c in containers if c]
-    return state
+    for container in containers:
+        if not container:
+            continue
+        
+        used_containers += 1
+        current_size = sum(i['ukuran'] for i in container)
+        
+        if current_size > cap:
+            penalty_over_capacity += (current_size - cap)
+        
+        fullness_ratio = current_size / cap
+        density_reward += fullness_ratio ** 2
 
-def fitness_direct(chromosome, items, capacity):
-    """
-    Menilai kromosom menggunakan objective_function.
-    """
-    state = decode_direct(chromosome, items)
-    return objective_function(state, capacity)
+    total_score = (used_containers) + (penalty_over_capacity * 1000.0) - (density_reward * 0.01)
+                  
+    return total_score
 
-def selection(population, items, capacity):
-    fitness_values = [fitness_direct(ind, items, capacity) for ind in population]
+def selection(gen, items, cap):
+    fitness_values = [fitness(ind, items, cap) for ind in gen]
     max_fit = max(fitness_values)
     inverted_fitness = [max_fit - (f + 1e-9) for f in fitness_values] 
     
@@ -44,71 +55,64 @@ def selection(population, items, capacity):
     
     r = random.random()
     cumulative = 0
-    for i, ind in enumerate(population):
+    for i, ind in enumerate(gen):
         cumulative += probabilities[i]
         if r <= cumulative:
             return ind
 
     return population[-1]
 
-def crossover_direct(p1, p2):
-    point = random.randint(1, len(p1) - 1)
-    child = p1[:point] + p2[point:]
+def crossover(dad, mom):
+    limit = random.randint(1, len(dad) - 1)
+    child = dad[:limit] + mom[limit:]
+    child = [gene % len(dad) for gene in child]
     return child
 
-def mutate_direct(individual, max_container_index):
-    if random.random() < MUTATION_RATE:
-        gene_index = random.randrange(len(individual))
-        
-        new_container_value = random.randint(0, max_container_index)
-        individual[gene_index] = new_container_value
-        
-    return individual
+def mutate(i):
+    if random.random() < mutation_rate:
+        a, b = random.sample(range(len(i)), 2)
+        i[a], i[b] = i[b], i[a]
+    i = [gene % len(i) for gene in i]
+    return i
 
-
-def genetic_algorithm(items, capacity, verbose=True):
-    num_items = len(items)
-    max_container_index = num_items - 1
-    
-    history_objective = []
-
+def genetic(items, cap):
+    item_ids = len(items)
+    cont_count = item_ids - 1
+    history = []
     population = []
-    for _ in range(POPULATION_SIZE):
-        chromosome = [random.randint(0, max_container_index) for _ in range(num_items)]
-        population.append(chromosome)
 
-    population_sorted = sorted(population, key=lambda ind: fitness_direct(ind, items, capacity))
-    initial_best_chromosome = population_sorted[0]
-    initial_best_state = decode_direct(initial_best_chromosome, items)
-    
-    for gen in range(GENERATIONS):
-        population = sorted(population, key=lambda ind: fitness_direct(ind, items, capacity))
-        
-        best_score_this_gen = fitness_direct(population[0], items, capacity)
-        history_objective.append(best_score_this_gen)
-        
-        if verbose and gen % 10 == 0:
-            print(f"Generasi {gen}: Skor Terbaik = {best_score_this_gen:.4f}")
+    for i in range(first_gen):
+        something = [random.randint(0, cont_count) for um in range(item_ids)]
+        population.append(something)
 
-        new_pop = []
-        
-        new_pop.extend(population[:ELITISM_COUNT])
+    population = sorted(population, key=lambda x: fitness(x, items, cap))
+    best_predecessor = population[0]
+    best_pred_state = contain(best_predecessor, items)
 
-        while len(new_pop) < POPULATION_SIZE:
-            p1 = selection(population, items, capacity)
-            p2 = selection(population, items, capacity)
-            
-            child = crossover_direct(p1, p2)
-            child = mutate_direct(child, max_container_index)
-            
-            new_pop.append(child)
+    start = time.time()
+    for a in range(generation):
+        population = sorted(population, key=lambda x: fitness(x, items, cap))
+        new_gen = population[:2]
 
-        population = new_pop
+        best_fit = fitness(population[0], items, cap)
+        best_containers = len(contain(population[0], items))
+        history.append(best_fit)
 
-    population = sorted(population, key=lambda ind: fitness_direct(ind, items, capacity))
-    final_best_chromosome = population[0]
-    
-    final_best_state = decode_direct(final_best_chromosome, items)
-    final_best_score = objective_function(final_best_state, capacity)
-    
-    return initial_best_state, final_best_state, final_best_score, history_objective, [], 0
+        if a == 0 or a == 4 or a % 10 == 9:
+            print(f"Generasi {a+1}: Fitness terbaik = {best_fit:.4f}, Kontainer = {best_containers}")
+
+        while len(new_gen) < first_gen:
+            dad = selection(population, items, cap)
+            mom = selection(population, items, cap)
+            child = crossover(dad, mom)
+            child = mutate(child)
+            new_gen.append(child)
+
+        population = new_gen
+    end = time.time()
+
+    best = min(population, key=lambda x: fitness(x, items, cap))
+    fit_score = fitness(best, items, cap)
+    final = contain(best, items)
+
+    return best_pred_state, final, fit_score, history
