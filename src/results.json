@@ -1,0 +1,359 @@
+{
+    "hill_climbing": {
+        "algoritma": "Stochastic Hill-Climbing",
+        "nilai_obj_akhir": 4.9603,
+        "durasi_detik": 0.11555767059326172,
+        "banyak_iterasi_berhenti": 21,
+        "state_awal": [
+            [
+                "BRG001",
+                "BRG002",
+                "BRG003",
+                "BRG004",
+                "BRG005",
+                "BRG006",
+                "BRG007",
+                "BRG009",
+                "BRG010"
+            ],
+            [
+                "BRG008"
+            ],
+            [
+                "BRG011",
+                "BRG012"
+            ]
+        ],
+        "state_akhir": [
+            [
+                "BRG010",
+                "BRG004",
+                "BRG007"
+            ],
+            [
+                "BRG005"
+            ],
+            [
+                "BRG001",
+                "BRG008"
+            ],
+            [
+                "BRG011",
+                "BRG009",
+                "BRG003",
+                "BRG012"
+            ],
+            [
+                "BRG006",
+                "BRG002"
+            ]
+        ]
+    },
+    "hill_climbing_Sideways_Move": {
+        "algoritma": "Hill-Climbing With Sideways Move",
+        "nilai_obj_akhir": 4.9591,
+        "durasi_detik": 0.3830287456512451,
+        "banyak_iterasi_berhenti": 59,
+        "state_awal": [
+            [
+                "BRG001",
+                "BRG007",
+                "BRG010"
+            ],
+            [
+                "BRG002",
+                "BRG003",
+                "BRG004",
+                "BRG008",
+                "BRG009",
+                "BRG011",
+                "BRG012"
+            ],
+            [
+                "BRG005",
+                "BRG006"
+            ]
+        ],
+        "state_akhir": [
+            [
+                "BRG012",
+                "BRG008"
+            ],
+            [
+                "BRG004",
+                "BRG010",
+                "BRG007",
+                "BRG011"
+            ],
+            [
+                "BRG001",
+                "BRG009"
+            ],
+            [
+                "BRG002",
+                "BRG006"
+            ],
+            [
+                "BRG003",
+                "BRG005"
+            ]
+        ]
+    },
+    "Random_Restart": {
+        "algoritma": "Random Restart Hill-Climbing",
+        "parameter_max_restarts": 10,
+        "nilai_obj_akhir": 4.9591,
+        "durasi_detik": 0.3666856288909912,
+        "banyak_restart": 10,
+        "banyak_iterasi_per_restart": [
+            6,
+            6,
+            9,
+            8,
+            7,
+            8,
+            5,
+            5,
+            5,
+            7,
+            7
+        ],
+        "state_awal_terbaik": [
+            [
+                {
+                    "id": "BRG002",
+                    "ukuran": 70
+                },
+                {
+                    "id": "BRG003",
+                    "ukuran": 60
+                },
+                {
+                    "id": "BRG009",
+                    "ukuran": 20
+                },
+                {
+                    "id": "BRG011",
+                    "ukuran": 10
+                }
+            ],
+            [
+                {
+                    "id": "BRG001",
+                    "ukuran": 80
+                },
+                {
+                    "id": "BRG004",
+                    "ukuran": 50
+                },
+                {
+                    "id": "BRG005",
+                    "ukuran": 40
+                },
+                {
+                    "id": "BRG012",
+                    "ukuran": 10
+                }
+            ],
+            [
+                {
+                    "id": "BRG006",
+                    "ukuran": 30
+                }
+            ],
+            [
+                {
+                    "id": "BRG007",
+                    "ukuran": 25
+                },
+                {
+                    "id": "BRG008",
+                    "ukuran": 20
+                },
+                {
+                    "id": "BRG010",
+                    "ukuran": 15
+                }
+            ]
+        ],
+        "state_akhir": [
+            [
+                {
+                    "id": "BRG009",
+                    "ukuran": 20
+                },
+                {
+                    "id": "BRG011",
+                    "ukuran": 10
+                }
+            ],
+            [
+                {
+                    "id": "BRG004",
+                    "ukuran": 50
+                },
+                {
+                    "id": "BRG005",
+                    "ukuran": 40
+                },
+                {
+                    "id": "BRG012",
+                    "ukuran": 10
+                }
+            ],
+            [
+                {
+                    "id": "BRG006",
+                    "ukuran": 30
+                },
+                {
+                    "id": "BRG002",
+                    "ukuran": 70
+                }
+            ],
+            [
+                {
+                    "id": "BRG007",
+                    "ukuran": 25
+                },
+                {
+                    "id": "BRG010",
+                    "ukuran": 15
+                },
+                {
+                    "id": "BRG003",
+                    "ukuran": 60
+                }
+            ],
+            [
+                {
+                    "id": "BRG001",
+                    "ukuran": 80
+                },
+                {
+                    "id": "BRG008",
+                    "ukuran": 20
+                }
+            ]
+        ],
+        "cost_history_terbaik": [
+            140003.9375,
+            60004.9535,
+            4.9619,
+            4.9603,
+            4.9591
+        ]
+    },
+    "simulated_annealing": {
+        "algoritma": "Simulated Annealing",
+        "nilai_obj_akhir": 4.96125,
+        "durasi_detik": 0.06314229965209961,
+        "frekuensi_stuck_escape": 484,
+        "state_awal": [
+            [
+                "BRG002",
+                "BRG003",
+                "BRG005",
+                "BRG008",
+                "BRG009"
+            ],
+            [
+                "BRG001",
+                "BRG004",
+                "BRG006",
+                "BRG007",
+                "BRG010"
+            ],
+            [
+                "BRG011"
+            ],
+            [
+                "BRG012"
+            ]
+        ],
+        "state_akhir": [
+            [
+                "BRG010",
+                "BRG005",
+                "BRG012",
+                "BRG008"
+            ],
+            [
+                "BRG002",
+                "BRG006"
+            ],
+            [
+                "BRG001",
+                "BRG009"
+            ],
+            [
+                "BRG011",
+                "BRG007",
+                "BRG003"
+            ],
+            [
+                "BRG004"
+            ]
+        ]
+    },
+    "genetic_algorithm": {
+        "algoritma": "Genetic Algorithm",
+        "nilai_obj_akhir": 4.96175,
+        "durasi_detik": 0.09853196144104004,
+        "banyak_generasi": 50,
+        "state_awal_terbaik_gen_0": [
+            [
+                "BRG005",
+                "BRG008",
+                "BRG009"
+            ],
+            [
+                "BRG012"
+            ],
+            [
+                "BRG002",
+                "BRG006"
+            ],
+            [
+                "BRG007"
+            ],
+            [
+                "BRG003"
+            ],
+            [
+                "BRG004",
+                "BRG010"
+            ],
+            [
+                "BRG011"
+            ],
+            [
+                "BRG001"
+            ]
+        ],
+        "state_akhir": [
+            [
+                "BRG004",
+                "BRG008",
+                "BRG009",
+                "BRG011"
+            ],
+            [
+                "BRG002",
+                "BRG006"
+            ],
+            [
+                "BRG005",
+                "BRG007",
+                "BRG012"
+            ],
+            [
+                "BRG003"
+            ],
+            [
+                "BRG001",
+                "BRG010"
+            ]
+        ]
+    }
+}
