@@ -4,7 +4,7 @@ W_DENSITY_REWARD = 0.01
 def objective_function(state, kapasitas):
     """
     Menghitung skor (cost) dari sebuah state.
-    Tujuannya adalah untuk meminimalkan skor ini.
+    Semakin kecil nilai fungsi, semakin optimal solusi yang dihasilkan.
     f(S) = (n) + (W_penalti * TotalKelebihan) - (W_kepadatan * TotalRewardKepadatan)
     """
     penalty_over_capacity = 0

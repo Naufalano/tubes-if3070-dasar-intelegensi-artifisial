@@ -4,7 +4,6 @@ import random
 def get_random_neighbor(state, capacity):
     """
     Menghasilkan SATU state tetangga secara acak.
-    Memilih antara 2 move yang diizinkan oleh spesifikasi.
     """
     neighbor = copy.deepcopy(state)
     num_containers = len(neighbor)
@@ -56,11 +55,7 @@ def get_random_neighbor(state, capacity):
 
 def get_all_neighbors(state):
     """
-    Menghasilkan SEMUA state tetangga (neighbors) berdasarkan 2 move:
-    1. Pindahkan satu barang ke kontainer lain (termasuk baru)
-    2. Tukar dua barang dari dua kontainer berbeda
-    
-    Bekerja dengan state: list[list[dict]]
+    Menghasilkan SEMUA state tetangga (neighbors).
     """
     neighbors = []
     num_containers = len(state)

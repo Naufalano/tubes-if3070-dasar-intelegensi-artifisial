@@ -15,8 +15,7 @@ from bpp.initial_state import *
 
 def plot_state(state, capacity, title, filename):
     """
-    Memvisualisasikan state (konfigurasi bin packing) sebagai 
-    stacked bar chart dan menyimpannya ke file.
+    Memvisualisasikan state (konfigurasi bin packing) sebagai stacked bar chart dan menyimpannya ke file.
     """
     non_empty_containers = [c for c in state if c]
     num_containers = len(non_empty_containers)
@@ -69,8 +68,7 @@ def plot_state(state, capacity, title, filename):
 
 def plot_experiment_history(history, title, filename):
     """
-    Memvisualisasikan progres nilai objective function (skor) 
-    selama iterasi dan menyimpannya ke file.
+    Memvisualisasikan progres nilai objective function (skor) selama iterasi dan menyimpannya ke file.
     """
     fig, ax = plt.subplots(figsize=(10, 6))
     
@@ -88,11 +86,8 @@ def plot_experiment_history(history, title, filename):
 
 def plot_sa_probability(history, title, filename):
     """
-    Memvisualisasikan riwayat probabilitas penerimaan 
-    solusi yang lebih buruk (e^-deltaE/T) selama iterasi.
+    Memvisualisasikan riwayat probabilitas penerimaan solusi yang lebih buruk (e^-deltaE/T) selama iterasi.
     """
-    # Karena kita tidak mencatat probabilitas di setiap iterasi,
-    # scatter plot lebih cocok daripada line plot.
     fig, ax = plt.subplots(figsize=(10, 6))
     
     if not history:
@@ -102,12 +97,12 @@ def plot_sa_probability(history, title, filename):
         x_values, y_values = zip(*history)
         ax.scatter(x_values, y_values, alpha=0.5, s=10)
     
-    ax.scatter(x_values, y_values, alpha=0.5, s=10) # 's' adalah ukuran titik
+    ax.scatter(x_values, y_values, alpha=0.5, s=10) 
     
     ax.set_title(title)
     ax.set_xlabel('Iterasi yang Telah Dilewati')
     ax.set_ylabel('Probabilitas Penerimaan (e^-ΔE/T)')
-    ax.set_ylim(0, 1.1) # Probabilitas selalu antara 0 dan 1
+    ax.set_ylim(0, 1.1) 
     ax.grid(True)
     
     plt.tight_layout()
@@ -117,7 +112,6 @@ def plot_sa_probability(history, title, filename):
 
 def print_solution(state, capacity):
     """Mencetak solusi dalam format yang mudah dibaca."""
-    # Filter kontainer kosong sebelum diurutkan
     non_empty_containers = [c for c in state if c]
     
     non_empty_containers.sort(key=lambda c: sum(item['ukuran'] for item in c), reverse=True)
@@ -139,7 +133,6 @@ def load_data_from_json(filepath):
         with open(filepath, 'r') as f:
             data = json.load(f)
             
-        # Validasi struktur JSON
         if "kapasitas_kontainer" not in data or "barang" not in data:
             print(f"Error: File JSON '{filepath}' harus memiliki key "
                   "'kapasitas_kontainer' dan 'barang'.", file=sys.stderr)
@@ -160,23 +153,18 @@ def load_data_from_json(filepath):
 
 def save_to_json(state):
     """
-    Mengubah state format internal (list[list[dict]])
-    menjadi format ID (list[list[str]]) untuk output JSON.
+    Mengubah state format internal (list[list[dict]]) menjadi format ID (list[list[str]]) untuk output JSON.
     """
     id_list_state = []
     for container in state:
-        # Hanya ambil 'id' dari setiap item di dalam kontainer
         id_list_container = [item['id'] for item in container]
         id_list_state.append(id_list_container)
     return id_list_state
 
-# --- EKSEKUSI PROGRAM UTAMA ---
 if __name__ == "__main__":
-    # 1. Siapkan parser untuk argumen command-line
     parser = argparse.ArgumentParser(
         description="Selesaikan Bin Packing Problem menggunakan Simulated Annealing."
     )
-    # Tambahkan argumen 'filepath' yang wajib diisi
     parser.add_argument(
         "filepath", 
         type=str, 
@@ -193,7 +181,6 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    # 2. Muat data dari file JSON
     print(f"Membaca data dari: {args.filepath}")
     kapasitas, daftar_barang = load_data_from_json(args.filepath)
 
@@ -221,7 +208,6 @@ if __name__ == "__main__":
         print("=" * 50)
         
         print("Membuat state awal (acak murni)...")
-        # Kita gunakan inisialisasi acak murni khusus untuk HC
         initial_state_hc = generate_initial_state_random(daftar_barang, kapasitas)
         
         plot_state(initial_state_hc, kapasitas, 
@@ -248,7 +234,6 @@ if __name__ == "__main__":
             "nilai_obj_akhir": final_score,
             "durasi_detik": duration,
             "banyak_iterasi_berhenti": len(history_obj),
-            # Gunakan fungsi konversi baru kita di sini
             "state_awal": save_to_json(initial_state_hc), 
             "state_akhir": save_to_json(final_solution)
         }
@@ -260,7 +245,6 @@ if __name__ == "__main__":
         print("=" * 50)
         
         print("Membuat state awal (acak murni)...")
-        # Kita gunakan inisialisasi acak murni khusus untuk HC
         initial_state_hc = generate_initial_state_random(daftar_barang, kapasitas)
         
         plot_state(initial_state_hc, kapasitas, 
@@ -279,7 +263,7 @@ if __name__ == "__main__":
         print_solution(final_solution, kapasitas)
         
         plot_state(final_solution, kapasitas, 
-                   "Visualisasi State Akhir (Hasil SW)", "plot_state_akhir_sw.png")
+                   "Visualisasi State Akhir (Hasil HC)", "plot_state_akhir_sw.png")
         plot_experiment_history(history_obj, 
                                 "Riwayat Skor Hill-Climbing with Sideways Move", "plot_eksperimen_sw.png")
         print("=" * 50)
@@ -288,7 +272,6 @@ if __name__ == "__main__":
             "nilai_obj_akhir": final_score,
             "durasi_detik": duration,
             "banyak_iterasi_berhenti": len(history_obj),
-            # Gunakan fungsi konversi baru kita di sini
             "state_awal": save_to_json(initial_state_hc), 
             "state_akhir": save_to_json(final_solution)
         }
@@ -300,7 +283,6 @@ if __name__ == "__main__":
         print("=" * 50)
         
         print("Membuat state awal (acak murni)...")
-        # Kita gunakan inisialisasi acak murni khusus untuk HC
         initial_state_hc = generate_initial_state_random(daftar_barang, kapasitas)
         
         plot_state(initial_state_hc, kapasitas, 
@@ -321,7 +303,6 @@ if __name__ == "__main__":
         
         print_solution(final_solution, kapasitas)
         
-        # Visualisasi state awal dan akhir dari RUN TERBAIK
         plot_state(initial_solution_terbaik, kapasitas, 
                    "Visualisasi State Awal (dari Run Terbaik)", "plot_state_awal_rr.png")
         plot_state(final_solution, kapasitas, 
@@ -329,7 +310,6 @@ if __name__ == "__main__":
         plot_experiment_history(history_obj, 
                                 "Riwayat Skor (dari Run Terbaik)", "plot_eksperimen_rr.png")
         
-        # Kumpulkan hasil
         all_run_results['Random_Restart'] = hasil_rr
     
     if 'st' in algos_to_run:
@@ -338,7 +318,6 @@ if __name__ == "__main__":
         print("=" * 50)
         
         print("Membuat state awal (acak murni)...")
-        # Kita gunakan inisialisasi acak murni khusus untuk HC
         initial_state_hc = generate_initial_state_random(daftar_barang, kapasitas)
         
         plot_state(initial_state_hc, kapasitas, 
@@ -365,7 +344,6 @@ if __name__ == "__main__":
             "nilai_obj_akhir": final_score,
             "durasi_detik": duration,
             "banyak_iterasi_berhenti": len(history_obj),
-            # Gunakan fungsi konversi baru kita di sini
             "state_awal": save_to_json(initial_state_hc), 
             "state_akhir": save_to_json(final_solution)
         }
@@ -376,7 +354,6 @@ if __name__ == "__main__":
         print("MEMULAI: SIMULATED ANNEALING (SA)")
         print("=" * 50)
         
-        # SA butuh state awal
         print("Membuat state awal secara acak...")
         initial_state_sa = generate_initial_state_random(daftar_barang, kapasitas)
         
@@ -431,7 +408,6 @@ if __name__ == "__main__":
         
         print_solution(final_solution, kapasitas)
         
-        # Spesifikasi state awal tidak relevan untuk GA, kita langsung plot akhir
         plot_state(final_solution, kapasitas, 
                    "Visualisasi State Akhir (Hasil GA)", "plot_state_akhir_ga.png")
         plot_experiment_history(history_obj, 

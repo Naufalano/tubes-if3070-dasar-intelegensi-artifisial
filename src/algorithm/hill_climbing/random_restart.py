@@ -1,16 +1,13 @@
 import time
 import copy
-from bpp.initial_state import generate_initial_state_random
-from algorithm.hill_climbing.steepest_ascent import steepest_ascent_hill_climbing
+from bpp.initial_state import *
+from algorithm.hill_climbing.steepest_ascent import *
 
 def _run_steepest_ascent_internal(initial_state, capacity):
     """
-    Wrapper ini memanggil fungsi 'kontrak' 5-nilai kita dan mengubah
-    outputnya menjadi 'dict' yang bisa dibaca oleh Random Restart.
+    Memanggil fungsi Steepest Ascent untuk dijalankan berulang oleh Random Restart.
     """
-    state, score, history, _, _ = steepest_ascent_hill_climbing(
-        initial_state, capacity, verbose=False
-    )
+    state, score, history, _, _ = steepest_ascent_hill_climbing(initial_state, capacity, verbose=False)
     
     return {
         "nilai_obj_akhir": score,
@@ -26,7 +23,7 @@ def hc_random_restart(items, capacity, max_restarts, verbose=True):
     """
     if verbose:
         print("\n" + "="*50)
-        print(f"🏔️ MEMULAI: Random Restart HC (Restarts: {max_restarts})")
+        print(f"MEMULAI: Random Restart Hill Climbing (Restarts: {max_restarts})")
         print("="*50)
     
     start_time = time.time()
@@ -44,10 +41,7 @@ def hc_random_restart(items, capacity, max_restarts, verbose=True):
         
         state_awal_run = generate_initial_state_random(items, capacity)
         
-        hasil_run = _run_steepest_ascent_internal(
-            state_awal_run, 
-            capacity
-        )
+        hasil_run = _run_steepest_ascent_internal(state_awal_run, capacity)
         
         local_cost = hasil_run["nilai_obj_akhir"]
         iterasi_run = hasil_run["banyak_iterasi_berhenti"]

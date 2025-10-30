@@ -2,8 +2,8 @@ import copy
 import random
 import math
 
-from bpp.objective_function import objective_function
-from bpp.neighboring_state import get_random_neighbor
+from bpp.objective_function import *
+from bpp.neighboring_state import *
 
 INITIAL_TEMPERATURE = 1000.0  
 COOLING_RATE = 0.99
@@ -14,8 +14,6 @@ SEED = 42
 def simulated_annealing(initial_state, capacity, verbose=True):
     """
     Algoritma utama Simulated Annealing.
-    Menerima daftar barang dan kapasitas,
-    Mengembalikan state terbaik dan skor terbaik.
     """
     current_state = copy.deepcopy(initial_state)
     current_score = objective_function(current_state, capacity)
