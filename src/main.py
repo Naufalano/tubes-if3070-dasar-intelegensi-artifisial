@@ -200,7 +200,7 @@ if __name__ == "__main__":
     elif args.algorithm == 'st':
         algos_to_run = ['st']
     elif args.algorithm == 'all':
-        algos_to_run = ['hc', 'sw', 'rr', 'sa', 'st', 'ga']
+        algos_to_run = ['hc', 'sw', 'rr', 'st', 'sa', 'ga']
 
     if 'hc' in algos_to_run:
         print("\n" + "=" * 50)
@@ -214,7 +214,7 @@ if __name__ == "__main__":
                    "Visualisasi State Awal (HC)", "plot_state_awal_hc.png")
         
         start_time = time.time()
-        final_solution, final_score, history_obj, history_prob, stuck_count = steepest_ascent_hill_climbing(initial_state_hc, kapasitas)
+        final_solution, final_score, history_obj, _, _ = steepest_ascent_hill_climbing(initial_state_hc, kapasitas)
         duration = time.time() - start_time
         
         print("\n" + "--- HASIL STEEPEST ASCENT HC ---")
@@ -241,18 +241,18 @@ if __name__ == "__main__":
 
     if 'sw' in algos_to_run:
         print("\n" + "=" * 50)
-        print("MEMULAI: HILL CLIMBING WITH SIDEWAYS MOVE (HC)")
+        print("MEMULAI: HILL CLIMBING WITH SIDEWAYS MOVE (SW)")
         print("=" * 50)
         
         print("Membuat state awal (acak murni)...")
-        initial_state_hc = generate_initial_state_random(daftar_barang, kapasitas)
+        initial_state_sw = generate_initial_state_random(daftar_barang, kapasitas)
         
-        plot_state(initial_state_hc, kapasitas, 
-                   "Visualisasi State Awal (HC)", "plot_state_awal_sw.png")
+        plot_state(initial_state_sw, kapasitas, 
+                   "Visualisasi State Awal (HC Sideways)", "plot_state_awal_sw.png")
        
         max_sideways_limit = 50
         start_time = time.time()
-        final_solution, final_score, history_obj, history_prob, stuck_count = hc_with_sideways_move(initial_state_hc, kapasitas, max_sideways_limit)
+        final_solution, final_score, history_obj, _, _ = hc_with_sideways_move(initial_state_sw, kapasitas, max_sideways_limit)
         duration = time.time() - start_time
         
         print("\n" + "--- HASIL HILL CLIMBING WITH SIDEWAYS MOVE ---")
@@ -263,7 +263,7 @@ if __name__ == "__main__":
         print_solution(final_solution, kapasitas)
         
         plot_state(final_solution, kapasitas, 
-                   "Visualisasi State Akhir (Hasil HC)", "plot_state_akhir_sw.png")
+                   "Visualisasi State Akhir (Hasil HC Sideways)", "plot_state_akhir_sw.png")
         plot_experiment_history(history_obj, 
                                 "Riwayat Skor Hill-Climbing with Sideways Move", "plot_eksperimen_sw.png")
         print("=" * 50)
@@ -272,22 +272,16 @@ if __name__ == "__main__":
             "nilai_obj_akhir": final_score,
             "durasi_detik": duration,
             "banyak_iterasi_berhenti": len(history_obj),
-            "state_awal": save_to_json(initial_state_hc), 
+            "state_awal": save_to_json(initial_state_sw), 
             "state_akhir": save_to_json(final_solution)
         }
         all_run_results['hill_climbing_Sideways_Move'] = sw_results
 
     if 'rr' in algos_to_run:
         print("\n" + "=" * 50)
-        print("MEMULAI: RANDOM RESTART HILL CLIMBING")
+        print("MEMULAI: RANDOM RESTART HILL CLIMBING (RR)")
         print("=" * 50)
         
-        print("Membuat state awal (acak murni)...")
-        initial_state_hc = generate_initial_state_random(daftar_barang, kapasitas)
-        
-        plot_state(initial_state_hc, kapasitas, 
-                   "Visualisasi State Awal (HC)", "plot_state_awal_rr.png")
-        hasil_rr = {}
         max_restarts = 10
         hasil_rr = hc_random_restart(daftar_barang, kapasitas, max_restarts)
 
@@ -311,20 +305,21 @@ if __name__ == "__main__":
                                 "Riwayat Skor (dari Run Terbaik)", "plot_eksperimen_rr.png")
         
         all_run_results['Random_Restart'] = hasil_rr
+        print("=" * 50)
     
     if 'st' in algos_to_run:
         print("\n" + "=" * 50)
-        print("MEMULAI: STOCHASTIC HILL CLIMBING (HC)")
+        print("MEMULAI: STOCHASTIC HILL CLIMBING (ST)")
         print("=" * 50)
         
         print("Membuat state awal (acak murni)...")
-        initial_state_hc = generate_initial_state_random(daftar_barang, kapasitas)
+        initial_state_st = generate_initial_state_random(daftar_barang, kapasitas)
         
-        plot_state(initial_state_hc, kapasitas, 
-                   "Visualisasi State Awal (HC)", "plot_state_awal_st.png")
+        plot_state(initial_state_st, kapasitas, 
+                   "Visualisasi State Awal (HC Stochastic)", "plot_state_awal_st.png")
         
         start_time = time.time()
-        final_solution, final_score, history_obj, history_prob, stuck_count = hc_stochastic(initial_state_hc, kapasitas)
+        final_solution, final_score, history_obj, _, _ = hc_stochastic(initial_state_st, kapasitas)
         duration = time.time() - start_time
         
         print("\n" + "--- HASIL STOCHASTIC HC ---")
@@ -335,20 +330,20 @@ if __name__ == "__main__":
         print_solution(final_solution, kapasitas)
         
         plot_state(final_solution, kapasitas, 
-                   "Visualisasi State Akhir (Hasil HC)", "plot_state_akhir_st.png")
+                   "Visualisasi State Akhir (Hasil HC Stochastic)", "plot_state_akhir_st.png")
         plot_experiment_history(history_obj, 
-                                "Riwayat Skor Steepest Ascent HC", "plot_eksperimen_st.png")
+                                "Riwayat Skor Stochastic HC", "plot_eksperimen_st.png")
         print("=" * 50)
         st_results = {
             "algoritma": "Stochastic Hill-Climbing",
             "nilai_obj_akhir": final_score,
             "durasi_detik": duration,
             "banyak_iterasi_berhenti": len(history_obj),
-            "state_awal": save_to_json(initial_state_hc), 
+            "state_awal": save_to_json(initial_state_st), 
             "state_akhir": save_to_json(final_solution)
         }
-        all_run_results['hill_climbing'] = st_results
-    
+        all_run_results['stochastic_hill_climbing'] = st_results
+
     if 'sa' in algos_to_run:
         print("\n" + "=" * 50)
         print("MEMULAI: SIMULATED ANNEALING (SA)")
@@ -395,7 +390,7 @@ if __name__ == "__main__":
         print("=" * 50)
         
         start_time = time.time()
-        initial_solution_ga, final_solution, final_score, history_obj= genetic(daftar_barang, kapasitas)
+        initial_solution_ga, final_solution, final_score, history_obj = genetic(daftar_barang, kapasitas)
         duration = time.time() - start_time
         
         print("Memvisualisasikan state awal terbaik (Generasi 0)...")
@@ -433,4 +428,31 @@ if __name__ == "__main__":
     except Exception as e:
         print(f"Gagal menyimpan {output_filename}: {e}")
     
+    print("\n" + "=" * 20 + " RANGKUMAN HASIL " + "=" * 20)
+    
+    results_key_map = {
+        'hc': 'hill_climbing',
+        'sw': 'hill_climbing_Sideways_Move',
+        'rr': 'Random_Restart',
+        'st': 'stochastic_hill_climbing',
+        'sa': 'simulated_annealing',
+        'ga': 'genetic_algorithm'
+    }
+    
+    for i, algo_code in enumerate(algos_to_run, 1):
+        key = results_key_map.get(algo_code)
+        
+        if key and key in all_run_results:
+            result = all_run_results[key]
+            
+            nama = result.get("algoritma", key)
+            waktu = result.get("durasi_detik", 0.0)
+            skor = result.get("nilai_obj_akhir", float('inf'))
+            
+            print(f"{i}. {nama: <32} | Time: {waktu: <8.4f} detik | Objective Function Score: {skor:.6f}")
+        else:
+            print(f"{i}. {algo_code.upper()} (Data tidak ditemukan)")
+            
+    print("=" * (40 + len(" RANGKUMAN HASIL ")))
+
     print("\nSemua proses selesai.")

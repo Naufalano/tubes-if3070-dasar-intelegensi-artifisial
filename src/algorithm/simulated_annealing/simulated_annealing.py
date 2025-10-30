@@ -5,11 +5,9 @@ import math
 from bpp.objective_function import *
 from bpp.neighboring_state import *
 
-INITIAL_TEMPERATURE = 1000.0  
-COOLING_RATE = 0.99
-MIN_TEMPERATURE = 0.1       
-MAX_ITERATIONS = 10000
-SEED = 42
+INITIAL_TEMPERATURE = 10000.0  
+COOLING_RATE = 0.9995
+MIN_TEMPERATURE = 0.1
 
 def simulated_annealing(initial_state, capacity, verbose=True):
     """

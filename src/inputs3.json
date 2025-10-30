@@ -10,8 +10,6 @@
         {"id": "BRG007", "ukuran": 25},
         {"id": "BRG008", "ukuran": 20},
         {"id": "BRG009", "ukuran": 20},
-        {"id": "BRG010", "ukuran": 15},
-        {"id": "BRG011", "ukuran": 10},
-        {"id": "BRG012", "ukuran": 10}
+        {"id": "BRG010", "ukuran": 15}
     ]
 }
